@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- REPLACE: page title and description -->
+<title>Justin Ventura | Computer Science</title>
+<meta name="description" content="Portfolio of Justin Ventura, a computer science developer who builds functional web systems.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--panel:#16213a;--line:#2a3754;--text:#e2e8f0;--muted:#a3b1c6;--card:#f8fafc;--ink:#0f172a;--accent:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
+main,footer{max-width:960px;margin:auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{border:0;padding:96px 0 72px}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.role{color:var(--accent);font-size:1.25rem;font-weight:500;margin:14px 0}
+.bio{max-width:54ch;color:var(--muted)}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:28px}
+h3{font-size:1.2rem;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.certs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cert{background:var(--card);color:var(--ink);border-radius:10px;padding:22px;border-top:5px solid var(--accent);display:flex;flex-direction:column;gap:6px}
+.cert p{color:#475569}
+.job{display:grid;grid-template-columns:170px 1fr;gap:20px;padding-bottom:32px}
+.date{color:var(--muted);font-size:.9rem}
+.job ul{margin:8px 0 0 18px;color:var(--muted)}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,32px);margin-bottom:32px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 20px}
+.tags li{font:500 .78rem 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--accent)}
+.shot{position:relative;aspect-ratio:16/9;border:1px dashed #52627f;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--bg);text-align:center;padding:10px}
+.shot span{font:.75rem/1.6 'JetBrains Mono',monospace;color:var(--muted);overflow-wrap:anywhere}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--bg)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.note{font-size:.85rem;font-style:italic;color:var(--muted);margin-top:10px}
+footer{padding-top:28px;padding-bottom:40px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:600px){.job{grid-template-columns:1fr;gap:4px}.gallery{grid-template-columns:1fr}.hero{padding:64px 0 48px}}
+main,footer{position:relative;z-index:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.gallery.spaced{margin-bottom:20px}
+.features{margin-left:18px;color:var(--muted)}
+button.btn{background:none;font:700 1rem Inter,system-ui,sans-serif;cursor:pointer}
+.btn,.cert,.job,.project{transition:opacity .6s ease,transform .25s ease,border-color .25s,box-shadow .25s,filter .2s}
+.cert,.project{border:1px solid var(--line)}
+.cert{border-top:5px solid var(--accent)}
+.job{border-left:2px solid transparent;padding-left:12px;margin-left:-14px}
+.btn:hover,.cert:hover,.job:hover,.project:hover{transform:translateY(-2px)}
+.cert:hover,.project:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(52,211,153,.12)}
+.job:hover{border-left-color:var(--accent)}
+.btn:hover{box-shadow:0 4px 14px rgba(52,211,153,.25)}
+.reveal{opacity:0;transform:translateY(16px)}
+.shot img{cursor:zoom-in}
+.shot img:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+dialog{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(2,6,23,.9)}
+dialog img{display:block;max-width:94vw;max-height:84vh;border-radius:8px}
+dialog button{display:block;margin:0 0 8px auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cert,.job,.project{transition:none}.btn:hover,.cert:hover,.job:hover,.project:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <!-- REPLACE: name, title, bio -->
+  <h1>Justin Ventura</h1>
+  <p class="role">Computer Science</p>
+  <p class="bio">I build functional web systems, from design to deployment.<br>My work covers secure multi-user platforms and intelligent features.</p>
+  <div class="actions">
+    <!-- REPLACE: email address -->
+    <a class="btn solid" href="mailto:daquitajustin@gmail.com">Email Me</a>
+    <button class="btn" type="button" id="copy" data-email="daquitajustin@gmail.com" aria-live="polite" hidden>Copy Email</button>
+    <!-- REPLACE: put resume.pdf beside index.html -->
+    <a class="btn" href="/resume.pdf" download>Download Resume</a>
+  </div>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <div class="certs">
+    <!-- REPLACE: certificate name, organization, year -->
+    <article class="cert">
+      <h3>Dean’s Lister</h3>
+      <p>Regis Marie College</p>
+      <p>2024–2025</p>
+    </article>
+    <!-- REPLACE: certificate name, organization, year -->
+    <article class="cert">
+      <h3>Scholarship Certificate</h3>
+      <p>PCSO</p>
+      <p>2023</p>
+    </article>
+    <!-- REPLACE: certificate name, organization, year -->
+    <article class="cert">
+      <h3>OJT Completion Certificate</h3>
+      <p>Philceb Inc.</p>
+      <p>2026</p>
+    </article>
+    <!-- REPLACE: add the issuing organization as <p>Name</p> above the year -->
+    <article class="cert">
+      <h3>Robotics (Arduino)</h3>
+      <p>2023–2024</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <!-- REPLACE: school, course, dates -->
+  <div class="job">
+    <p class="date">2026 – Present</p>
+    <div>
+      <h3>Bachelor of Science in Computer Science</h3>
+      <p>Regis Marie College</p>
+      <ul><li>Dean’s Lister and PCSO scholarship recipient.</li></ul>
+    </div>
+  </div>
+  <!-- REPLACE: school, course, dates -->
+  <div class="job">
+    <p class="date">Jun 2021 – May 2023</p>
+    <div>
+      <h3>Senior High School</h3>
+      <p>Parañaque National High School – Main</p>
+      <ul><li>Graduated with honors.</li></ul>
+    </div>
+  </div>
+  <!-- REPLACE: school, course, dates -->
+  <div class="job">
+    <p class="date">Jun 2017 – May 2021</p>
+    <div>
+      <h3>Junior High School</h3>
+      <p>Parañaque National High School – Main</p>
+      <ul><li>Competed in Sudoku and Math Quizbee.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <!-- REPLACE: Duplicate or delete entries as needed -->
+  <!-- REPLACE: role, organization, dates, bullets -->
+  <div class="job">
+    <p class="date">Aug 2026</p>
+    <div>
+      <h3>OJT Trainee</h3>
+      <p>Philceb Inc.</p>
+      <ul><li>Completed 240 hours of on-the-job training.</li></ul>
+    </div>
+  </div>
+  <!-- REPLACE: role, organization, dates, bullets -->
+  <div class="job">
+    <p class="date">2026</p>
+    <div>
+      <h3>Teacher Aide</h3>
+      <p>La Huerta, Parañaque City</p>
+      <ul><li>Assisted with lesson planning and classroom management.</li><li>Gave one-on-one and small-group learning support.</li><li>Built tracking tools and automated spreadsheets in Excel.</li></ul>
+    </div>
+  </div>
+  <!-- REPLACE: role, organization, dates, bullets -->
+  <div class="job">
+    <p class="date">2019 – 2026</p>
+    <div>
+      <h3>Private Tutor</h3>
+      <p>Self-employed, in person and online</p>
+      <ul><li>Taught students one-on-one, in person and online.</li><li>Planned lessons around each student’s pace.</li></ul>
+    </div>
+  </div>
+  <!-- REPLACE: add the date range inside the date line below -->
+  <div class="job">
+    <p class="date"></p>
+    <div>
+      <h3>Picker, Packer, Inbound Support and Quality Checker</h3>
+      <p>Airspeed (logistics), Lopez and C5 Ext</p>
+      <ul><li>Handled order picking, packing, inbound receiving and quality inspections.</li><li>Verified product accuracy and condition, and organized stock for retrieval.</li><li>Worked with the team to meet daily shipment schedules.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <article class="project">
+    <!-- REPLACE: system name, description, tech tags -->
+    <h3>Floorplan Studio</h3>
+    <p>Detects furniture from photos and generates 2D and 3D floor plans with AI layout suggestions.</p>
+    <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>YOLOv11</li><li>Roboflow</li></ul>
+    <!-- REPLACE: image /images/system1-main.png -->
+    <div class="shot"><span>Drop screenshot:<br>/images/system1-main.png</span><img src="/images/system1-main.png" alt="System 1 preview" onerror="this.remove()"></div>
+    <div class="gallery">
+      <figure>
+        <!-- REPLACE: image /images/system1-2.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system1-2.png</span><img src="/images/system1-2.png" alt="System 1 interior view 1" onerror="this.remove()"></div>
+        <figcaption>Caption for the first interior screen</figcaption>
+      </figure>
+      <figure>
+        <!-- REPLACE: image /images/system1-3.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system1-3.png</span><img src="/images/system1-3.png" alt="System 1 interior view 2" onerror="this.remove()"></div>
+        <figcaption>Caption for the second interior screen</figcaption>
+      </figure>
+    </div>
+    <div class="actions">
+      <!-- REPLACE: swap # with the live site URL -->
+      <a class="btn solid todo" href="#" target="_blank" rel="noopener">Visit Live Site</a>
+    </div>
+    <p class="note">Public landing page live — full system previews shown above. Source code available upon request.</p>
+  </article>
+  <article class="project">
+    <!-- REPLACE: system name, description, tech tags -->
+    <h3>Visitor Management System</h3>
+    <p>A multi-tenant platform for condos, villages and companies with Face ID verification and live alerts.</p>
+    <ul class="tags"><li>React</li><li>Vite</li><li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li></ul>
+    <!-- REPLACE: image /images/system2-main.png -->
+    <div class="shot"><span>Drop screenshot:<br>/images/system2-main.png</span><img src="/images/system2-main.png" alt="System 2 preview" onerror="this.remove()"></div>
+    <div class="gallery">
+      <figure>
+        <!-- REPLACE: image /images/system2-2.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system2-2.png</span><img src="/images/system2-2.png" alt="System 2 interior view 1" onerror="this.remove()"></div>
+        <figcaption>Caption for the first interior screen</figcaption>
+      </figure>
+      <figure>
+        <!-- REPLACE: image /images/system2-3.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system2-3.png</span><img src="/images/system2-3.png" alt="System 2 interior view 2" onerror="this.remove()"></div>
+        <figcaption>Caption for the second interior screen</figcaption>
+      </figure>
+    </div>
+    <div class="actions">
+      <!-- REPLACE: swap # with the live site URL -->
+      <a class="btn solid todo" href="#" target="_blank" rel="noopener">Visit Live Site</a>
+    </div>
+    <p class="note">Public landing page live — full system previews shown above. Source code available upon request.</p>
+  </article>
+  <article class="project">
+    <!-- REPLACE: once it is built, add screenshots and a live link like the projects above -->
+    <h3>Online Ordering System for Items and Services</h3>
+    <p>A system where customers order items or book services without an account, and staff verify payments and fulfill orders.</p>
+    <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>Tailwind CSS</li><li>Supabase</li><li>Vercel</li></ul>
+    <!-- REPLACE: image /images/system3-main.png -->
+    <div class="shot"><span>Drop screenshot:<br>/images/system3-main.png</span><img src="/images/system3-main.png" alt="System 3 preview" onerror="this.remove()"></div>
+    <div class="gallery spaced">
+      <figure>
+        <!-- REPLACE: image /images/system3-2.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system3-2.png</span><img src="/images/system3-2.png" alt="System 3 interior view 1" onerror="this.remove()"></div>
+        <figcaption>Caption for the first interior screen</figcaption>
+      </figure>
+      <figure>
+        <!-- REPLACE: image /images/system3-3.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system3-3.png</span><img src="/images/system3-3.png" alt="System 3 interior view 2" onerror="this.remove()"></div>
+        <figcaption>Caption for the second interior screen</figcaption>
+      </figure>
+    </div>
+    <ul class="features">
+      <li>Guest checkout, order tracking, reordering and reviews</li>
+      <li>Role-based access for accounting, processor and admin staff</li>
+      <li>GCash, bank transfer and Cash on Delivery, with payment verification</li>
+      <li>Email updates, sales statistics and monthly CSV reports</li>
+    </ul>
+    <p class="note">In planning: proposal and development plan completed, build not yet started.</p>
+  </article>
+</section>
+</main>
+<footer>Justin Ventura, Parañaque City</footer>
+<script>
+// Links still set to "#" explain themselves instead of opening a blank tab
+document.querySelectorAll('a.todo').forEach(a=>a.addEventListener('click',e=>{
+  if(a.getAttribute('href')==='#'){e.preventDefault();a.textContent='Link coming soon';}
+}));
+</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="zoom" aria-label="Screenshot preview"><button class="btn solid" type="button">Close</button><img alt=""></dialog>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Copy email
+(()=>{
+  const b=document.getElementById('copy');let t;b.hidden=false;
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.email);b.textContent='Copied'}
+    catch{b.textContent=b.dataset.email}
+    clearTimeout(t);t=setTimeout(()=>b.textContent='Copy Email',2000);
+  });
+})();
+
+// Screenshot lightbox (Esc is built into <dialog>)
+(()=>{
+  const d=document.getElementById('zoom'),big=d.querySelector('img');
+  if(!d.showModal)return;
+  const open=img=>{big.src=img.src;big.alt=img.alt;d.showModal()};
+  document.querySelectorAll('.shot img').forEach(img=>{
+    const ready=()=>{if(!img.naturalWidth)return;img.tabIndex=0;img.setAttribute('role','button');
+      img.addEventListener('click',()=>open(img));
+      img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img)}})};
+    img.complete?ready():img.addEventListener('load',ready,{once:true});
+  });
+  d.addEventListener('click',e=>{if(e.target!==big)d.close()});
+})();
+
+// Reveal once on scroll. Content is only hidden if this runs.
+if(!still&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(list=>list.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.remove('reveal');io.unobserve(e.target)}
+  }),{rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.cert,.job,.project').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+
+// Slow slate dots and a soft emerald cursor glow
+(()=>{
+  if(still)return;
+  const c=document.getElementById('fx'),g=c.getContext('2d');
+  let w,h,dots=[],mouse=null;
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  function size(){
+    w=innerWidth;h=innerHeight;const d=devicePixelRatio||1;
+    c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
+    const n=w<600?16:40;
+    while(dots.length<n)dots.push({x:rand(0,w),y:rand(0,h),vx:rand(-.12,.12),vy:rand(-.12,.12),r:rand(1,2.5)});
+    dots.length=n;
+  }
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',e=>mouse={x:e.clientX,y:e.clientY},{passive:true});
+  addEventListener('pointerdown',e=>mouse={x:e.clientX,y:e.clientY},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>mouse=null);
+  (function frame(){
+    g.clearRect(0,0,w,h);
+    if(mouse){
+      const glow=g.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,260);
+      glow.addColorStop(0,'rgba(52,211,153,0.08)');glow.addColorStop(1,'rgba(52,211,153,0)');
+      g.fillStyle=glow;g.fillRect(0,0,w,h);
+    }
+    g.fillStyle='rgba(163,177,198,0.22)';
+    dots.forEach(o=>{o.x=(o.x+o.vx+w)%w;o.y=(o.y+o.vy+h)%h;g.beginPath();g.arc(o.x,o.y,o.r,0,7);g.fill()});
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>
