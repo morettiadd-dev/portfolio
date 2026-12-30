@@ -56,13 +56,23 @@ button.btn{background:none;font:700 1rem Inter,system-ui,sans-serif;cursor:point
 .job:hover{border-left-color:var(--accent)}
 .btn:hover{box-shadow:0 4px 14px rgba(52,211,153,.25)}
 .reveal{opacity:0;transform:translateY(16px)}
-.shot img{cursor:zoom-in}
-.shot img:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-dialog{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh;overflow:visible}
+.project,.shot{cursor:pointer}
+.shot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+dialog{margin:auto;width:min(880px,94vw);max-height:94vh;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px}
 dialog::backdrop{background:rgba(2,6,23,.9)}
-dialog img{display:block;max-width:94vw;max-height:84vh;border-radius:8px}
-dialog button{display:block;margin:0 0 8px auto}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cert,.job,.project{transition:none}.btn:hover,.cert:hover,.job:hover,.project:hover{transform:none}}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+dialog button{border:0;border-radius:99px;width:36px;height:36px;flex:none;cursor:pointer;background:var(--card);color:var(--ink);font-size:1.2rem}
+.view{position:relative;overflow:hidden;border-radius:8px;background:var(--bg);touch-action:pan-y}
+.track{display:flex;transition:transform .35s ease}
+.slide{flex:0 0 100%;aspect-ratio:16/10;max-height:66vh;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;text-align:center;padding:8px}
+.slide img{width:100%;height:100%;min-height:0;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.prev,.next{position:absolute;top:50%;translate:0 -50%;opacity:.85}
+.prev{left:8px}.next{right:8px}
+.cap{text-align:center;margin-top:10px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cert,.job,.project,.track{transition:none}.btn:hover,.cert:hover,.job:hover,.project:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -100,7 +110,7 @@ dialog button{display:block;margin:0 0 8px auto}
     <!-- REPLACE: certificate name, organization, year -->
     <article class="cert">
       <h3>OJT Completion Certificate</h3>
-      <p>Philceb Inc.</p>
+      <p>Phylceb Inc.</p>
       <p>2026</p>
     </article>
     <!-- REPLACE: add the issuing organization as <p>Name</p> above the year -->
@@ -115,7 +125,7 @@ dialog button{display:block;margin:0 0 8px auto}
   <h2>Education</h2>
   <!-- REPLACE: school, course, dates -->
   <div class="job">
-    <p class="date">2026 – Present</p>
+    <p class="date">Expected March 2027</p>
     <div>
       <h3>Bachelor of Science in Computer Science</h3>
       <p>Regis Marie College</p>
@@ -150,8 +160,8 @@ dialog button{display:block;margin:0 0 8px auto}
     <p class="date">Aug 2026</p>
     <div>
       <h3>OJT Trainee</h3>
-      <p>Philceb Inc.</p>
-      <ul><li>Completed 240 hours of on-the-job training.</li></ul>
+      <p>Phylceb Inc.</p>
+      <ul><li>Completed 240 hours of on-the-job training in system planning and development.</li></ul>
     </div>
   </div>
   <!-- REPLACE: role, organization, dates, bullets -->
@@ -177,7 +187,7 @@ dialog button{display:block;margin:0 0 8px auto}
     <p class="date"></p>
     <div>
       <h3>Picker, Packer, Inbound Support and Quality Checker</h3>
-      <p>Airspeed (logistics), Lopez and C5 Ext</p>
+      <p>Airspeed (logistics), Lopez and C5 Extension</p>
       <ul><li>Handled order picking, packing, inbound receiving and quality inspections.</li><li>Verified product accuracy and condition, and organized stock for retrieval.</li><li>Worked with the team to meet daily shipment schedules.</li></ul>
     </div>
   </div>
@@ -272,7 +282,16 @@ document.querySelectorAll('a.todo').forEach(a=>a.addEventListener('click',e=>{
 }));
 </script>
 <canvas id="fx" aria-hidden="true"></canvas>
-<dialog id="zoom" aria-label="Screenshot preview"><button class="btn solid" type="button">Close</button><img alt=""></dialog>
+<dialog id="zoom" aria-label="Project slideshow">
+  <header><h3></h3><button class="close" type="button" aria-label="Close">✕</button></header>
+  <div class="view">
+    <div class="track"></div>
+    <button class="prev" type="button" aria-label="Previous">‹</button>
+    <button class="next" type="button" aria-label="Next">›</button>
+  </div>
+  <p class="cap" aria-live="polite"></p>
+  <div class="dots" aria-hidden="true"></div>
+</dialog>
 <script>
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -286,18 +305,49 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 })();
 
-// Screenshot lightbox (Esc is built into <dialog>)
+// Project slideshow: swipe, arrows or keyboard (Esc is built into <dialog>)
 (()=>{
-  const d=document.getElementById('zoom'),big=d.querySelector('img');
+  const d=document.getElementById('zoom');
   if(!d.showModal)return;
-  const open=img=>{big.src=img.src;big.alt=img.alt;d.showModal()};
-  document.querySelectorAll('.shot img').forEach(img=>{
-    const ready=()=>{if(!img.naturalWidth)return;img.tabIndex=0;img.setAttribute('role','button');
-      img.addEventListener('click',()=>open(img));
-      img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img)}})};
-    img.complete?ready():img.addEventListener('load',ready,{once:true});
+  const track=d.querySelector('.track'),title=d.querySelector('h3'),cap=d.querySelector('.cap'),dots=d.querySelector('.dots');
+  let n=0,caps=[],startX=null;
+  function go(k){
+    n=(k+caps.length)%caps.length;
+    track.style.transform=`translateX(-${n*100}%)`;
+    cap.textContent=caps[n];
+    [...dots.children].forEach((x,i)=>x.classList.toggle('on',i===n));
+  }
+  function open(project,start){
+    const shots=[...project.querySelectorAll('.shot')];
+    title.textContent=project.querySelector('h3').textContent;
+    caps=shots.map(x=>x.closest('figure')?.querySelector('figcaption').textContent||'Main screen');
+    track.replaceChildren(...shots.map(x=>{
+      const slide=document.createElement('div'),img=x.querySelector('img');
+      slide.className='slide';
+      if(img&&img.naturalWidth){const c=new Image();c.src=img.src;c.alt=img.alt;slide.append(c)}
+      else slide.append(x.querySelector('span').cloneNode(true));
+      return slide;
+    }));
+    dots.replaceChildren(...shots.map(()=>document.createElement('i')));
+    d.showModal();go(start);
+  }
+  document.querySelectorAll('.project').forEach(project=>{
+    const shots=[...project.querySelectorAll('.shot')];
+    shots.forEach(x=>{x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label','Open slideshow');
+      x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(project,shots.indexOf(x))}})});
+    project.addEventListener('click',e=>{
+      if(e.target.closest('a'))return;
+      open(project,Math.max(0,shots.indexOf(e.target.closest('.shot'))));
+    });
   });
-  d.addEventListener('click',e=>{if(e.target!==big)d.close()});
+  d.querySelector('.close').onclick=()=>d.close();
+  d.querySelector('.prev').onclick=()=>go(n-1);
+  d.querySelector('.next').onclick=()=>go(n+1);
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(n-1);if(e.key==='ArrowRight')go(n+1)});
+  const view=d.querySelector('.view');
+  view.addEventListener('pointerdown',e=>startX=e.clientX);
+  view.addEventListener('pointerup',e=>{const x=e.clientX-startX;if(startX!==null&&Math.abs(x)>40)go(x<0?n+1:n-1);startX=null});
 })();
 
 // Reveal once on scroll. Content is only hidden if this runs.
