@@ -36,7 +36,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .tags li{font:500 .78rem 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--accent)}
 .shot{position:relative;aspect-ratio:16/9;border:1px dashed #52627f;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--bg);text-align:center;padding:10px}
 .shot span{font:.75rem/1.6 'JetBrains Mono',monospace;color:var(--muted);overflow-wrap:anywhere}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--bg)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bg)}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 .note{font-size:.85rem;font-style:italic;color:var(--muted);margin-top:10px}
@@ -200,23 +200,36 @@ dialog button{border:0;border-radius:99px;width:36px;height:36px;flex:none;curso
     <h3>Floorplan Studio</h3>
     <p>Detects furniture from photos and generates 2D and 3D floor plans with AI layout suggestions.</p>
     <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>YOLOv11</li><li>Roboflow</li></ul>
-    <!-- REPLACE: image /images/system1-main.png -->
-    <div class="shot"><span>Drop screenshot:<br>/images/system1-main.png</span><img src="/images/system1-main.png" alt="System 1 preview" onerror="this.remove()"></div>
+    <figure>
+      <!-- REPLACE: image /images/system1-main.png and its caption -->
+      <div class="shot"><span>Drop screenshot:<br>/images/system1-main.png</span><img src="/images/system1-main.png" alt="2D floor plan editor" onerror="this.remove()"></div>
+      <figcaption>2D editor: drag in furniture, draw walls and style floors and walls</figcaption>
+    </figure>
     <div class="gallery">
       <figure>
         <!-- REPLACE: image /images/system1-2.png and its caption -->
-        <div class="shot"><span>Drop screenshot:<br>/images/system1-2.png</span><img src="/images/system1-2.png" alt="System 1 interior view 1" onerror="this.remove()"></div>
-        <figcaption>Caption for the first interior screen</figcaption>
+        <div class="shot"><span>Drop screenshot:<br>/images/system1-2.png</span><img src="/images/system1-2.png" alt="AI Architect chat panel" onerror="this.remove()"></div>
+        <figcaption>AI Architect: a built-in chat assistant for layout questions</figcaption>
       </figure>
       <figure>
         <!-- REPLACE: image /images/system1-3.png and its caption -->
-        <div class="shot"><span>Drop screenshot:<br>/images/system1-3.png</span><img src="/images/system1-3.png" alt="System 1 interior view 2" onerror="this.remove()"></div>
-        <figcaption>Caption for the second interior screen</figcaption>
+        <div class="shot"><span>Drop screenshot:<br>/images/system1-3.png</span><img src="/images/system1-3.png" alt="3D view of the room" onerror="this.remove()"></div>
+        <figcaption>3D view: walk through the room, with top view and eye-height guide</figcaption>
+      </figure>
+      <figure>
+        <!-- REPLACE: image /images/system1-4.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system1-4.png</span><img src="/images/system1-4.png" alt="My Projects dashboard" onerror="this.remove()"></div>
+        <figcaption>My Projects: reopen saved designs and track publish review status</figcaption>
+      </figure>
+      <figure>
+        <!-- REPLACE: image /images/system1-5.png and its caption -->
+        <div class="shot"><span>Drop screenshot:<br>/images/system1-5.png</span><img src="/images/system1-5.png" alt="Universe community gallery" onerror="this.remove()"></div>
+        <figcaption>Universe: a community gallery for sharing and reusing layouts</figcaption>
       </figure>
     </div>
     <div class="actions">
-      <!-- REPLACE: swap # with the live site URL -->
-      <a class="btn solid todo" href="#" target="_blank" rel="noopener">Visit Live Site</a>
+      <!-- REPLACE: live site URL -->
+      <a class="btn solid todo" href="https://furnituredetectionhey.vercel.app/" target="_blank" rel="noopener">Visit Live Site</a>
     </div>
     <p class="note">Public landing page live — full system previews shown above. Source code available upon request.</p>
   </article>
